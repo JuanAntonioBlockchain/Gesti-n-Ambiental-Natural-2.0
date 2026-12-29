@@ -136,6 +136,119 @@ document.addEventListener("DOMContentLoaded", () => {
     revealItems.forEach((item) => item.classList.add("is-visible"));
   }
 
+  // Asistente de Diagnóstico Rápido ISO 14001:2026 e IA
+  const diagApp = document.getElementById("diagnostic-app");
+  if (diagApp) {
+    const diagState = { tipo: "", iso: "", dolor: "" };
+    const steps = diagApp.querySelectorAll(".diag-step");
+    const stepLabel = document.getElementById("diag-step-label");
+    const progressBar = document.getElementById("diag-progress-bar");
+    const resultSummary = document.getElementById("diag-result-summary");
+    const resultPriority = document.getElementById("diag-result-priority");
+    const resultAgent = document.getElementById("diag-result-agent");
+    const diagWhatsapp = document.getElementById("diag-whatsapp-link");
+    const resetBtn = document.getElementById("diag-reset-btn");
+
+    const AGENT_MAP = {
+      "Preparar auditorías y documentos": {
+        agent: "Agente de Cumplimiento ISO 14001:2026",
+        priority: "Checklist de evidencias, clima y biodiversidad",
+      },
+      "Facturas y huella de carbono (ISO 14064)": {
+        agent: "Agente de Huella de Carbono (ISO 14064)",
+        priority: "Extracción de consumos y borrador GEI trazable",
+      },
+      "Inventarios y control de residuos": {
+        agent: "Agente de Inventario y Residuos",
+        priority: "Ordenar registros, recursos y desvíos periódicos",
+      },
+      "Seguimiento en campo e incidencias": {
+        agent: "Agente de Atención y Triaje Ambiental",
+        priority: "Partes de campo, seguimiento con drones y avisos",
+      },
+    };
+
+    function showDiagStep(target) {
+      steps.forEach((el) => {
+        el.classList.toggle("is-active", el.getAttribute("data-step") === String(target));
+      });
+
+      if (stepLabel && progressBar) {
+        if (target === "result") {
+          stepLabel.textContent = "Diagnóstico completado";
+          progressBar.style.width = "100%";
+        } else {
+          const n = Number(target);
+          stepLabel.textContent = `Paso ${n} de 3`;
+          progressBar.style.width = `${(n / 3) * 100}%`;
+        }
+      }
+    }
+
+    function renderDiagResult() {
+      const rec = AGENT_MAP[diagState.dolor] || {
+        agent: "Agente de Cumplimiento ISO 14001:2026",
+        priority: "Diagnóstico ambiental inicial y hoja de ruta",
+      };
+
+      const isTransition = diagState.iso.includes("Transición");
+      const priorityText = isTransition
+        ? `Transición a ISO 14001:2026 + ${rec.priority}`
+        : rec.priority;
+
+      if (resultSummary) {
+        resultSummary.textContent = `Para un proyecto de tipo "${diagState.tipo}" en situación de "${diagState.iso}", el mayor ahorro de tiempo rápido viene de abordar "${diagState.dolor}".`;
+      }
+      if (resultPriority) resultPriority.textContent = priorityText;
+      if (resultAgent) resultAgent.textContent = rec.agent;
+
+      if (diagWhatsapp) {
+        const msg =
+          `Hola, acabo de hacer el diagnóstico rápido en la web:\n` +
+          `• Tipo de proyecto: ${diagState.tipo}\n` +
+          `• Situación ISO 14001: ${diagState.iso}\n` +
+          `• Principal cuello de botella: ${diagState.dolor}\n` +
+          `• Recomendación que me salió: ${rec.agent}`;
+        diagWhatsapp.href = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    diagApp.querySelectorAll(".diag-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const field = btn.getAttribute("data-field");
+        const value = btn.getAttribute("data-value");
+        if (!field || !value) return;
+
+        diagState[field] = value;
+
+        if (field === "tipo") {
+          showDiagStep(2);
+        } else if (field === "iso") {
+          showDiagStep(3);
+        } else if (field === "dolor") {
+          renderDiagResult();
+          showDiagStep("result");
+        }
+      });
+    });
+
+    diagApp.querySelectorAll(".diag-back").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const goto = btn.getAttribute("data-goto");
+        if (goto) showDiagStep(goto);
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        diagState.tipo = "";
+        diagState.iso = "";
+        diagState.dolor = "";
+        showDiagStep(1);
+      });
+    }
+  }
+
   // Formulario de contacto (sin backend de pago: abre correo preparado)
   const form = document.getElementById("contact-form");
   const feedback = document.getElementById("form-feedback");

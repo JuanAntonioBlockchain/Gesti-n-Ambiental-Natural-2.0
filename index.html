@@ -69,9 +69,10 @@
       <nav class="nav-menu" id="nav-menu" aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
         <a href="#agentes-ia">Agentes de IA</a>
+        <a href="#diagnostico">Diagnóstico</a>
         <a href="#proceso">Cómo funciona</a>
         <a href="#faq">Preguntas</a>
-        <a class="btn btn-primary btn-sm" href="#contacto">Diagnóstico gratis</a>
+        <a class="btn btn-primary btn-sm" href="#contacto">Contacto</a>
       </nav>
     </div>
   </header>
@@ -372,7 +373,135 @@
             <strong>Principio de trabajo:</strong> La IA acelera la recopilación, ordenación y
             redacción. <span>La validación técnica y la responsabilidad ambiental siguen siendo humanas.</span>
           </p>
-          <a class="btn btn-accent" href="#contacto">Cuéntame qué proceso quieres automatizar</a>
+          <a class="btn btn-accent" href="#diagnostico">Hacer diagnóstico rápido (30 seg)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quick Diagnostic Assistant -->
+    <section class="section section-muted" id="diagnostico">
+      <div class="container diagnostic-wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Asistente interactivo</p>
+          <h2>Diagnóstico rápido ISO 14001:2026 e IA</h2>
+          <p>
+            Responde 3 preguntas rápidas y te muestro al instante qué prioridad te conviene abordar
+            primero y qué agente de IA encaja mejor con tu caso.
+          </p>
+        </div>
+
+        <div class="diagnostic-card reveal" id="diagnostic-app" aria-live="polite">
+          <div class="diag-top">
+            <span class="diag-step-label" id="diag-step-label">Paso 1 de 3</span>
+            <div class="diag-progress" aria-hidden="true">
+              <div class="diag-progress-bar" id="diag-progress-bar"></div>
+            </div>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="diag-step is-active" data-step="1">
+            <h3>¿Qué tipo de proyecto o empresa tienes?</h3>
+            <div class="diag-options">
+              <button type="button" class="diag-option" data-field="tipo" data-value="Pyme industrial / taller">
+                <strong>Pyme industrial / taller</strong>
+                <span>Producción, logística, residuos o consumos energéticos.</span>
+              </button>
+              <button type="button" class="diag-option" data-field="tipo" data-value="Empresa de servicios / oficina">
+                <strong>Empresa de servicios / oficina</strong>
+                <span>Gestión documental, sostenibilidad y proveedores.</span>
+              </button>
+              <button type="button" class="diag-option" data-field="tipo" data-value="Finca / proyecto agro o rural">
+                <strong>Finca / proyecto agro o rural</strong>
+                <span>Control de campo, agua, cultivos y entorno natural.</span>
+              </button>
+              <button type="button" class="diag-option" data-field="tipo" data-value="Evento / otro proyecto">
+                <strong>Evento / otro proyecto</strong>
+                <span>Iniciativa puntual o necesidad ambiental específica.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="diag-step" data-step="2">
+            <h3>¿En qué punto estás con ISO 14001?</h3>
+            <div class="diag-options">
+              <button type="button" class="diag-option" data-field="iso" data-value="Transición ISO 14001:2015 a 2026">
+                <strong>Ya tengo ISO 14001:2015</strong>
+                <span>Necesito planificar la transición a ISO 14001:2026 (antes de abril 2029).</span>
+              </button>
+              <button type="button" class="diag-option" data-field="iso" data-value="Implantación desde cero">
+                <strong>Empiezo desde cero</strong>
+                <span>Quiero ordenar mi gestión ambiental y valorar implantar un SGA.</span>
+              </button>
+              <button type="button" class="diag-option" data-field="iso" data-value="Solo huella de carbono o residuos">
+                <strong>Solo necesito huella o residuos</strong>
+                <span>Busco cumplir y medir sin montar un sistema completo por ahora.</span>
+              </button>
+            </div>
+            <button type="button" class="diag-back" data-goto="1">← Volver a la pregunta anterior</button>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="diag-step" data-step="3">
+            <h3>¿Qué tarea te quita más tiempo ahora mismo?</h3>
+            <div class="diag-options">
+              <button type="button" class="diag-option" data-field="dolor" data-value="Preparar auditorías y documentos">
+                <strong>Preparar auditorías y documentos</strong>
+                <span>Evidencias repartidas, listas de comprobación y revisiones.</span>
+              </button>
+              <button type="button" class="diag-option" data-field="dolor" data-value="Facturas y huella de carbono (ISO 14064)">
+                <strong>Facturas y huella de carbono (ISO 14064)</strong>
+                <span>Recopilar consumos de luz, gasoil y redactar informes GEI.</span>
+              </button>
+              <button type="button" class="diag-option" data-field="dolor" data-value="Inventarios y control de residuos">
+                <strong>Inventarios y control de residuos</strong>
+                <span>Registros manuales, partes y seguimiento de recursos.</span>
+              </button>
+              <button type="button" class="diag-option" data-field="dolor" data-value="Seguimiento en campo e incidencias">
+                <strong>Seguimiento en campo e incidencias</strong>
+                <span>Inspecciones visuales, drones y avisos de mantenimiento.</span>
+              </button>
+            </div>
+            <button type="button" class="diag-back" data-goto="2">← Volver a la pregunta anterior</button>
+          </div>
+
+          <!-- Result -->
+          <div class="diag-step diag-result" data-step="result">
+            <span class="diag-result-badge">Resultado orientativo</span>
+            <h3 id="diag-result-title">Tu hoja de ruta recomendada</h3>
+            <p class="diag-result-summary" id="diag-result-summary"></p>
+
+            <div class="diag-result-grid">
+              <div class="diag-result-box">
+                <span class="diag-box-label">Prioridad principal</span>
+                <strong id="diag-result-priority"></strong>
+              </div>
+              <div class="diag-result-box">
+                <span class="diag-box-label">Agente de IA recomendado</span>
+                <strong id="diag-result-agent"></strong>
+              </div>
+            </div>
+
+            <p class="diag-result-note">
+              Diagnóstico orientativo generado al instante en tu navegador. Si quieres validarlo
+              con criterio técnico, envíamelo ya relleno por WhatsApp:
+            </p>
+
+            <div class="diag-result-actions">
+              <a
+                class="btn btn-accent btn-lg"
+                id="diag-whatsapp-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Enviar diagnóstico por WhatsApp
+              </a>
+              <button type="button" class="btn btn-secondary btn-lg" id="diag-reset-btn">
+                Repetir diagnóstico
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
