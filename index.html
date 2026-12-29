@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor Ambiental Natural · Gestión Ambiental y Agentes de IA</title>
+  <meta
+    name="description"
+    content="Consultoría de Sistemas de Gestión Ambiental (transición ISO 14001:2026), huella de carbono (ISO 14064), inventarios y seguimiento con drones potenciada con agentes de IA."
+  />
+  <meta property="og:title" content="Gestor Ambiental Natural · Gestión Ambiental y Agentes de IA" />
+  <meta
+    property="og:description"
+    content="Cumplimiento ambiental, descarbonización y drones combinados con agentes de IA que automatizan el trabajo repetitivo."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <!-- Navbar -->
+  <header class="site-header" id="inicio">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Gestor Ambiental Natural - Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#112A22" />
+            <path
+              d="M25.5 10.5C18.5 10.5 12 13.8 11 22.5C11 23.2 11.4 24.1 12.1 24.5C20.2 25.4 25.5 18.8 25.5 10.5Z"
+              stroke="#A7E06B"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M10.5 25.5L21 15"
+              stroke="#A7E06B"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="21" cy="15" r="2" fill="#A7E06B" />
+            <circle cx="15.5" cy="20.5" r="1.5" fill="#F6F7F4" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Gestor Ambiental Natural</strong>
+          <small>Sostenibilidad + Agentes de IA</small>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Abrir menú"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#agentes-ia">Agentes de IA</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#faq">Preguntas</a>
+        <a class="btn btn-primary btn-sm" href="#contacto">Diagnóstico gratis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Consultoría ambiental + automatización con IA
+          </p>
+          <h1>
+            Gestión ambiental rigurosa,
+            <span class="serif-accent">acelerada</span>
+            con agentes de IA.
+          </h1>
+          <p class="hero-lead">
+            Ayudamos a empresas, pymes y explotaciones rurales a implantar Sistemas de Gestión Ambiental,
+            controlar su huella de carbono y automatizar informes e inventarios sin ahogarse en papeleo.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#contacto">Pedir diagnóstico gratuito</a>
+            <a class="btn btn-secondary btn-lg" href="#agentes-ia">Ver agentes en acción</a>
+          </div>
+
+          <ul class="hero-meta" aria-label="Ventajas principales">
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M16.5 5.5L8.2 14L4 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Criterio técnico humano
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M16.5 5.5L8.2 14L4 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Menos horas en hojas de cálculo
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M16.5 5.5L8.2 14L4 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Sin permanencias innecesarias
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive AI Agent Preview -->
+        <aside class="agent-preview" aria-label="Ejemplo interactivo de Agente Ambiental IA">
+          <div class="preview-header">
+            <div class="preview-title">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Agente Ambiental IA</span>
+            </div>
+            <span class="preview-badge">Simulación</span>
+          </div>
+
+          <div class="preview-tabs" role="tablist" aria-label="Casos de uso del agente">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-demo="huella">
+              Huella de carbono
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-demo="sga">
+              Auditoría SGA
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-demo="campo">
+              Incidencia campo
+            </button>
+          </div>
+
+          <div class="preview-body" id="agent-demo-body" role="tabpanel" aria-live="polite">
+            <div class="chat-bubble chat-user">
+              <span class="chat-label">Consulta</span>
+              <p id="demo-user-text">“Aquí tienes las facturas de luz y gasoil del trimestre. Prepárame el resumen de emisiones y detecta picos.”</p>
+            </div>
+
+            <div class="chat-bubble chat-agent">
+              <span class="chat-label">Agente Ambiental</span>
+              <p id="demo-agent-text">Listo. He extraído 14 facturas, separado Alcance 1 y Alcance 2, y detectado un aumento del 18% en consumo eléctrico en octubre respecto al trimestre anterior.</p>
+              <ul class="demo-outputs" id="demo-outputs">
+                <li>Registro listo para revisión técnica</li>
+                <li>Alertas de consumo priorizadas</li>
+                <li>Borrador de informe trimestral</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="preview-footer">
+            <span>Supervisado por un gestor ambiental</span>
+            <a href="#agentes-ia">Explorar todos →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Problem -> Solution strip -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="compare-grid">
+          <div class="compare-card compare-old reveal">
+            <span class="card-tag">Forma tradicional</span>
+            <h3>Horas perdidas en tareas manuales</h3>
+            <ul class="check-list check-list-muted">
+              <li>Datos de consumos y residuos repartidos en correos y Excels sueltos.</li>
+              <li>Preparar una auditoría o inventario lleva días de recopilación.</li>
+              <li>Seguimiento normativo difícil de mantener al día en el día a día.</li>
+            </ul>
+          </div>
+
+          <div class="compare-card compare-new reveal">
+            <span class="card-tag card-tag-accent">Con Gestor Ambiental Natural + IA</span>
+            <h3>Control ambiental claro y ágil</h3>
+            <ul class="check-list">
+              <li>Un agente clasifica registros, facturas y partes automáticamente.</li>
+              <li>Borradores de informes y listas de comprobación listos en minutos.</li>
+              <li>El técnico se centra en las decisiones, el campo y la mejora real.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Environmental Services -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Servicios principales</p>
+          <h2>Gestión ambiental práctica, reforzada con tecnología</h2>
+          <p>
+            Combinamos las áreas clave de la consultoría ambiental con automatizaciones diseñadas para
+            reducir costes operativos y evitar errores documentales.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 3L4 6V11.5C4 16.5 7.4 20.6 12 22C16.6 20.6 20 16.5 20 11.5V6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Sistemas de Gestión Ambiental (SGA)</h3>
+            <p>
+              Implantación, auditorías internas, inspecciones y <strong>transición de ISO 14001:2015
+              a ISO 14001:2026</strong> (publicada en abril de 2026), adaptadas al tamaño real de tu
+              empresa.
+            </p>
+            <div class="service-ai-pill">IA: checklists ISO 14001:2026 y revisión ágil</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 19H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <rect x="6" y="11" width="3" height="8" rx="1" stroke="currentColor" stroke-width="1.8" />
+                <rect x="11" y="7" width="3" height="12" rx="1" stroke="currentColor" stroke-width="1.8" />
+                <rect x="16" y="4" width="3" height="15" rx="1" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </div>
+            <h3>Aspectos Ambientales e Inventarios</h3>
+            <p>
+              Identificación de focos contaminantes, control de residuos, materias primas y recursos
+              naturales con registros ordenados y trazables.
+            </p>
+            <div class="service-ai-pill">IA: extracción de datos y detección de desvíos</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3C7.03 3 3 7.03 3 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M7.5 14.5C7.5 18 10 20.5 12 21C10.5 18.5 10.5 15.5 13 13C15.5 10.5 17 10.5 18.5 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 16.5L7.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Descarbonización y Huella de Carbono</h3>
+            <p>
+              Cálculo de huella de carbono para organizaciones, eventos o productos alineado con
+              <strong>ISO 14064</strong>, junto con planes realistas para reducir emisiones de gases
+              de efecto invernadero (GEI).
+            </p>
+            <div class="service-ai-pill">IA: clasificación de consumos y borradores GEI</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M5 7L9.5 10.2M19 7L14.5 10.2M5 17L9.5 13.8M19 17L14.5 13.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="4.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.6" />
+                <circle cx="19.5" cy="6.5" r="2" stroke="currentColor" stroke-width="1.6" />
+                <circle cx="4.5" cy="17.5" r="2" stroke="currentColor" stroke-width="1.6" />
+                <circle cx="19.5" cy="17.5" r="2" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </div>
+            <h3>Seguimiento Aéreo con Drones</h3>
+            <p>
+              Apoyo visual para el control de fincas, cultivos e inspecciones del medio natural,
+              facilitando el seguimiento de incidencias sobre el terreno.
+            </p>
+            <div class="service-ai-pill">IA: resúmenes de campo y reportes visuales</div>
+          </article>
+        </div>
+
+        <!-- Normas ISO de referencia -->
+        <div class="iso-strip reveal" id="normas-iso" aria-label="Normas ISO de referencia">
+          <div class="iso-strip-head">
+            <p class="eyebrow">Actualización normativa</p>
+            <h3>Servicios alineados con las normas ISO de referencia</h3>
+          </div>
+          <div class="iso-cards">
+            <div class="iso-card">
+              <span class="iso-badge">Nueva edición · 2026</span>
+              <h4>ISO 14001:2026</h4>
+              <p>
+                Sistemas de Gestión Ambiental. Publicada en abril de 2026 con transición desde la
+                edición 2015 hasta <strong>abril de 2029</strong>. Refuerza cambio climático,
+                biodiversidad, ciclo de vida y liderazgo estratégico.
+              </p>
+            </div>
+            <div class="iso-card">
+              <span class="iso-badge iso-badge-muted">Huella de carbono / GEI</span>
+              <h4>ISO 14064</h4>
+              <p>
+                Marco internacional para cuantificar, informar y preparar inventarios de gases de
+                efecto invernadero (GEI) de organizaciones y proyectos con datos trazables.
+              </p>
+            </div>
+          </div>
+          <p class="iso-note">
+            Enfoque orientado a la implantación, revisión documental y transición normativa con
+            apoyo técnico humano.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Agents Highlight (Dark Section) -->
+    <section class="section section-dark" id="agentes-ia">
+      <div class="container">
+        <div class="section-head section-head-light reveal">
+          <p class="eyebrow eyebrow-light">Automatización práctica</p>
+          <h2>Agentes de IA diseñados para tu operación ambiental</h2>
+          <p>
+            No instalamos tecnología por moda: creamos asistentes concretos que resuelven cuellos de
+            botella reales y trabajan junto a tu equipo.
+          </p>
+        </div>
+
+        <div class="agents-grid">
+          <article class="agent-card reveal">
+            <span class="agent-number">01</span>
+            <h3>Agente de Cumplimiento ISO 14001:2026</h3>
+            <p>
+              Organiza evidencias, prepara guiones de inspección y te avisa de documentos pendientes
+              en clima, biodiversidad, ciclo de vida y auditorías de tu SGA.
+            </p>
+            <span class="agent-outcome">Resultado: transición y revisiones bajo control</span>
+          </article>
+
+          <article class="agent-card reveal">
+            <span class="agent-number">02</span>
+            <h3>Agente de Inventario y Residuos</h3>
+            <p>
+              Recoge partes de entrada/salida, consumos de agua, energía y materiales, y los ordena
+              en una estructura lista para seguimiento.
+            </p>
+            <span class="agent-outcome">Resultado: registros actualizados sin duplicar</span>
+          </article>
+
+          <article class="agent-card reveal">
+            <span class="agent-number">03</span>
+            <h3>Agente de Huella de Carbono</h3>
+            <p>
+              Ayuda a recopilar datos de facturas y actividades, detecta variaciones anómalas y
+              redacta resúmenes ejecutivos para clientes o dirección.
+            </p>
+            <span class="agent-outcome">Resultado: informes más claros y rápidos</span>
+          </article>
+
+          <article class="agent-card reveal">
+            <span class="agent-number">04</span>
+            <h3>Agente de Atención y Triaje 24/7</h3>
+            <p>
+              Responde dudas frecuentes de clientes o personal de campo, clasifica incidencias y
+              deriva los casos prioritarios al técnico responsable.
+            </p>
+            <span class="agent-outcome">Resultado: respuesta inmediata sin perder rigor</span>
+          </article>
+        </div>
+
+        <div class="dark-note reveal">
+          <p>
+            <strong>Principio de trabajo:</strong> La IA acelera la recopilación, ordenación y
+            redacción. <span>La validación técnica y la responsabilidad ambiental siguen siendo humanas.</span>
+          </p>
+          <a class="btn btn-accent" href="#contacto">Cuéntame qué proceso quieres automatizar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="proceso">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2>Empezar es sencillo y sin grandes inversiones iniciales</h2>
+          <p>
+            Validamos el impacto sobre un único proceso real antes de escalar a más áreas.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <span class="step-index">1</span>
+            <h3>Diagnóstico gratuito (20 min)</h3>
+            <p>
+              Revisamos cómo gestionas hoy tus obligaciones ambientales y dónde se te va más tiempo
+              o existe mayor riesgo de error.
+            </p>
+          </article>
+
+          <article class="step-card reveal">
+            <span class="step-index">2</span>
+            <h3>Piloto enfocado</h3>
+            <p>
+              Definimos un servicio concreto o un primer agente de IA sobre un caso real (ej. huella
+              trimestral, inventario o auditoría).
+            </p>
+          </article>
+
+          <article class="step-card reveal">
+            <span class="step-index">3</span>
+            <h3>Entrega y acompañamiento</h3>
+            <p>
+              Te dejamos el flujo funcionando, te explicamos cómo usarlo en lenguaje claro y ajustamos
+              según los resultados reales.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Honest Approach -->
+    <section class="section section-muted" id="enfoque">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">Por qué este enfoque</p>
+          <h2>Medio ambiente real + IA aplicada, sin humo</h2>
+          <p>
+            <strong>Gestor Ambiental Natural</strong> nace con una idea directa: muchas pymes y
+            proyectos rurales necesitan rigor ambiental, pero no pueden permitirse departamentos
+            enormes ni consultorías eternas.
+          </p>
+          <p>
+            Uniendo la gestión ambiental práctica con agentes de IA bien diseñados, conseguimos un
+            servicio más ágil, transparente y cercano, pagando por resultados concretos y no por
+            burocracia.
+          </p>
+        </div>
+
+        <div class="about-pillars reveal">
+          <div class="pillar-item">
+            <strong>Directo al grano</strong>
+            <span>Sin informes de 80 páginas que nadie lee.</span>
+          </div>
+          <div class="pillar-item">
+            <strong>Adaptado a tu tamaño</strong>
+            <span>Soluciones pensadas para funcionar con tus herramientas actuales.</span>
+          </div>
+          <div class="pillar-item">
+            <strong>Mejora continua</strong>
+            <span>Empezamos por lo que más tiempo te ahorra desde la primera semana.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2>Resolvemos dudas antes de empezar</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary>¿Necesito saber de programación o inteligencia artificial?</summary>
+            <p>
+              No. Nosotros configuramos el flujo y te explicamos de forma sencilla cómo usarlo en tu
+              día a día con las herramientas que ya conoces (correo, formularios, hojas de cálculo o
+              WhatsApp).
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>¿Los agentes de IA sustituyen al gestor ambiental humano?</summary>
+            <p>
+              No. Los agentes automatizan tareas repetitivas como recopilar datos, clasificar
+              documentos o preparar borradores. Las decisiones, revisiones normativas y validaciones
+              finales las supervisa siempre un profesional.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>¿Puedo contratar solo gestión ambiental (sin agentes de IA)?</summary>
+            <p>
+              Sí. Podemos ayudarte con tu SGA, auditorías, inventarios, huella de carbono o
+              seguimiento con drones de forma directa, e incorporar automatizaciones solo si te
+              aportan un ahorro real de tiempo.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>¿Cómo funciona el presupuesto si mi empresa es pequeña?</summary>
+            <p>
+              En el diagnóstico gratuito valoramos tu caso y te proponemos un primer alcance cerrado
+              y asumible. Sin permanencias ni cuotas ocultas.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section class="section section-cta" id="contacto">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="eyebrow eyebrow-light">Hablemos</p>
+          <h2>Pide tu diagnóstico ambiental e IA gratuito</h2>
+          <p>
+            Cuéntame brevemente qué hace tu empresa y qué tarea te quita más tiempo. Te respondo con
+            una propuesta práctica y sin compromiso.
+          </p>
+
+          <div class="contact-direct">
+            <a class="btn btn-accent btn-lg" id="whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">
+              Escribir por WhatsApp
+            </a>
+            <a class="contact-email" id="email-link" href="mailto:hola@gestorambientalnatural.com">
+              hola@gestorambientalnatural.com
+            </a>
+          </div>
+          <p class="contact-hint">
+            Respuesta habitual en menos de 24 horas laborables.
+          </p>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <h3>O déjame tu consulta aquí</h3>
+
+          <div class="form-row">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required />
+          </div>
+
+          <div class="form-row">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" placeholder="tu@empresa.com" required />
+          </div>
+
+          <div class="form-row">
+            <label for="servicio">¿Qué necesitas principalmente?</label>
+            <select id="servicio" name="servicio">
+              <option value="SGA y Agentes de IA">Gestión Ambiental (SGA) + Agentes de IA</option>
+              <option value="Agente de IA a medida">Agente de IA para mi operativa ambiental</option>
+              <option value="Huella de carbono">Huella de carbono / Descarbonización</option>
+              <option value="Aspectos e inventarios">Aspectos ambientales e inventarios</option>
+              <option value="Drones">Seguimiento aéreo con drones</option>
+              <option value="Otro">Otro / No estoy seguro aún</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="mensaje">Cuéntame brevemente tu caso</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              placeholder="Ej. Somos una pyme industrial y perdemos mucho tiempo preparando el registro de residuos y la huella de carbono..."
+              required
+            ></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" type="submit">
+            Enviar solicitud
+          </button>
+
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div>
+        <strong>Gestor Ambiental Natural</strong>
+        <p>Consultoría ambiental, descarbonización, drones y agentes de IA.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#agentes-ia">Agentes de IA</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <p class="footer-copy">© <span id="current-year">2026</span> Gestor Ambiental Natural.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

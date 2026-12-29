@@ -1,0 +1,24 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuraciones locales del editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secretos y variables de entorno (MUY importante si conectas APIs o agentes de IA)
+.env
+.env.*
+!.env.example
+
+# Dependencias y compilaciones futuras (Node / frameworks frontend)
+node_modules/
+dist/
+build/
+
+# Logs y temporales
+*.log
+npm-debug.log*
