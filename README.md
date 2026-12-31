@@ -20,7 +20,7 @@ Edita `SITE_CONFIG` al principio de `script.js` con tu número de WhatsApp y cor
 ```js
 const SITE_CONFIG = {
   whatsappNumber: "34722819792", // formato internacional sin '+' ni espacios
-  contactEmail: "hola@gestorambientalnatural.com",
+  contactEmail: "gestorambientalnatural@gmail.com",
   whatsappMessage: "...",
 };
 ```

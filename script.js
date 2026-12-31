@@ -3,7 +3,7 @@
 // ============================================================
 const SITE_CONFIG = {
   whatsappNumber: "34722819792", // Formato internacional sin '+' ni espacios
-  contactEmail: "hola@gestorambientalnatural.com",
+  contactEmail: "gestorambientalnatural@gmail.com",
   whatsappMessage:
     "Hola, vengo de la web de Gestor Ambiental Natural y me gustaría pedir un diagnóstico gratuito.",
   supabaseUrl: "https://wrntvpzeetcmijnzbwjy.supabase.co",
