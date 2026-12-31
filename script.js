@@ -2,10 +2,12 @@
 // CONFIGURACIÓN RÁPIDA (edita estos 2 datos con los tuyos)
 // ============================================================
 const SITE_CONFIG = {
-  whatsappNumber: "34600000000", // Formato internacional sin '+' ni espacios
+  whatsappNumber: "34722819792", // Formato internacional sin '+' ni espacios
   contactEmail: "hola@gestorambientalnatural.com",
   whatsappMessage:
     "Hola, vengo de la web de Gestor Ambiental Natural y me gustaría pedir un diagnóstico gratuito.",
+  supabaseUrl: "https://wrntvpzeetcmijnzbwjy.supabase.co",
+  supabasePublishableKey: "sb_publishable_nNmhCQeeM7rs7B8B-ZUqgg_dwpMboKA",
 };
 
 // Ejemplos interactivos del Agente Ambiental IA en el Hero
@@ -117,23 +119,42 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Animación suave de aparición al hacer scroll
-  const revealItems = document.querySelectorAll(".reveal");
+  // Animación suave de aparición al hacer scroll (con respaldo para scroll rápido y saltos por ancla)
+  const revealItems = Array.from(document.querySelectorAll(".reveal"));
+  const revealElement = (el) => {
+    el.classList.add("is-visible");
+  };
+
   if ("IntersectionObserver" in window && revealItems.length > 0) {
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            revealElement(entry.target);
             obs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.01, rootMargin: "0px 0px -20px 0px" }
     );
+
     revealItems.forEach((item) => observer.observe(item));
+
+    const revealPassedItems = () => {
+      const triggerY = window.innerHeight + 60;
+      revealItems.forEach((item) => {
+        if (!item.classList.contains("is-visible") && item.getBoundingClientRect().top <= triggerY) {
+          revealElement(item);
+          observer.unobserve(item);
+        }
+      });
+    };
+
+    revealPassedItems();
+    window.addEventListener("scroll", revealPassedItems, { passive: true });
+    window.addEventListener("hashchange", () => window.setTimeout(revealPassedItems, 150));
   } else {
-    revealItems.forEach((item) => item.classList.add("is-visible"));
+    revealItems.forEach(revealElement);
   }
 
   // Asistente de Diagnóstico Rápido ISO 14001:2026 e IA
@@ -249,12 +270,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Formulario de contacto (sin backend de pago: abre correo preparado)
+  // Formulario de contacto conectado a Supabase (tabla public.leads)
   const form = document.getElementById("contact-form");
   const feedback = document.getElementById("form-feedback");
 
   if (form && feedback) {
-    form.addEventListener("submit", (event) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.textContent : "Enviar solicitud";
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       feedback.className = "form-feedback";
 
@@ -275,17 +299,53 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const subject = encodeURIComponent(`Consulta web: ${servicio} (${nombre})`);
-      const body = encodeURIComponent(
-        `Nombre: ${nombre}\nCorreo: ${email}\nÁrea de interés: ${servicio}\n\nMensaje:\n${mensaje}`
-      );
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Enviando...";
+      }
 
-      feedback.textContent =
-        "¡Gracias! Se ha preparado el correo con tu solicitud. Pulsa enviar en tu gestor de correo.";
-      feedback.classList.add("is-success");
+      try {
+        const response = await fetch(`${SITE_CONFIG.supabaseUrl}/rest/v1/leads`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SITE_CONFIG.supabasePublishableKey,
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify({
+            full_name: nombre,
+            email,
+            subject: servicio,
+            message: mensaje,
+            source: "web",
+          }),
+        });
 
-      window.location.href = `mailto:${SITE_CONFIG.contactEmail}?subject=${subject}&body=${body}`;
-      form.reset();
+        if (!response.ok) {
+          const errorBody = await response.text();
+          throw new Error(`Supabase ${response.status}: ${errorBody}`);
+        }
+
+        feedback.textContent =
+          "¡Gracias! Hemos recibido tu solicitud correctamente. Nos pondremos en contacto contigo pronto.";
+        feedback.classList.add("is-success");
+        form.reset();
+      } catch (error) {
+        console.error("Error enviando lead a Supabase:", error);
+        const subject = encodeURIComponent(`Consulta web: ${servicio} (${nombre})`);
+        const body = encodeURIComponent(
+          `Nombre: ${nombre}\nCorreo: ${email}\nÁrea de interés: ${servicio}\n\nMensaje:\n${mensaje}`
+        );
+        feedback.textContent =
+          "No se pudo guardar online ahora mismo. Se ha preparado un correo como alternativa.";
+        feedback.classList.add("is-error");
+        window.location.href = `mailto:${SITE_CONFIG.contactEmail}?subject=${subject}&body=${body}`;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
   }
 });
